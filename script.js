@@ -5,14 +5,21 @@ const scenes = [ "CASE 01: THE FAKE CEO. New case, detective.",
 ];
 
 let current = 0;
+let score = 100;
 
-const text = 
-document.getElementById("text");
-const next= 
-document.getElementById("next");
+const text = document.getElementById("text");
+const next= document.getElementById("next");
+const choiceA = document.getElementById("choiceA");
+const choiceB = document.getElementById("choiceB");
 
 function show (){
 text.textContent= scenes [current];
+
+if (current === scenes.length - 1){
+next.hidden = true;
+choiceA.hidden = false;
+choiceB.hidden = false;
+}
 }
 
 next.addEventListener ("click", function()
@@ -23,3 +30,15 @@ next.addEventListener ("click", function()
     }
 });
 show();
+
+choiceA.addEventListener ("click", function (){
+    score =score - 40;
+    text.textContent = "GAME OVER. Ka-ching... for the scammer. The money is gone, and it's not coming back. -40 points. Score: " +score+ "/100";
+    choiceA.hidden = true;
+    choiceB.hidden = true;
+});
+choiceB.addEventListener("click",function(){
+    text.textContent = "CASE SOLVED. B was right. The Benny Bear never sent that email. Great detective work! Score:"+ score + "/100" ;
+    choiceA.hidden = true;
+    choiceB.hidden = true;
+});
