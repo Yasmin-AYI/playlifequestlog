@@ -42,6 +42,33 @@
 
 **Next**
 - To Style the page with CSS (Dark purple, pixel look)
-
   
+## 2026-11-28 - Day 3: Domain and email
 
+**Done**
+- Registered playlifequestlog.com at Cloudflare (Free plan, auto-renewal)
+- Set up hello@playlifequestlog.com with Cloudflare Email Routing, forwarding to the project Gmail, tested and working
+- Characters: Sunny the bunny, Benny the bear (CEO), Chippy the beaver (IT), Mr. Quest the mimic octopus, Shadow the lyrebird
+
+**Decisions**
+- Cloudflare as registrar and future host for the demo page
+  
+# 2026-11-29 - Day 4: The game engine works
+
+**Done**
+- Styled the page with CSS: night-purple background, yellow title, dialog box
+- Built a Continue button with JavaScript (linked script.js with defer)
+- Built the story engine: scenes stored as a list, show() displays one at a time
+- Added the five Case 01 scenes from the video script
+- Added choices A and B that appear on the last scene
+- Results: A = GAME OVER (-40 points), B = CASE SOLVED
+- Arcade scoreboard (HUD) with CASE 01 and SCORE, built with flexbox, works on mobile
+- Switched to a dark retro RPG-style dialog box (dark box, white border)
+- Learned to debug with the Safari console (show.toString(), checking variables)
+- Bugs I fixed: scr instead of src, "text" instead of "next", lenght instead of length (twice!), ChoiceA with a capital C, a comma instead of a dot, spaces in "32 px"
+  
+**Why**
+- The arcade scoreboard makes it feel like a real retro game, and the score dropping makes GAME OVER more dramatic
+
+**Next**
+- Lesson + waitlist text + Play again
