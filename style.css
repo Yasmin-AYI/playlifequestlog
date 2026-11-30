@@ -57,5 +57,16 @@ background-color: #8f3f77;
     border-bottom: none;
     color: #ffd066;
     font-weight: bold;
+}
+#moreCases a {
+    display: inline-block;
+    background-color: #6b2c5d;
+    color: #f8f6f0;
+    border: 4px solid #18102a;
+    padding: 10px 20px;
+    text-decoration: none
+}
+#moreCases a:hover {
+    background-color: #8f3f77;
 
 }

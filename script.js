@@ -21,6 +21,7 @@ const choiceA = document.getElementById("choiceA");
 const choiceB = document.getElementById("choiceB");
 const scoreBoard = document.getElementById("score");
 const speaker = document.getElementById ("speaker")
+const moreCases = document.getElementById ("moreCases")
 
 function show (){
 text.textContent= scenes [current];
@@ -37,6 +38,7 @@ function showLesson(){
     step = step +1;
     if (step === lesson.length) {
         next.hidden = true;
+        moreCases.hidden = false;
 
     }
     
