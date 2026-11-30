@@ -3,9 +3,17 @@ const scenes = [ "CASE 01: THE FAKE CEO. New case, detective.",
 "An email from the CEO himself. From: Benny Bear, CEO.", "Sunny, I need you to pay this invoice to a new supplier within the hour. I'm in a meeting, so don't call. Keep this between us. - Benny",
 "What should Sunny do?"
 ];
+const lesson = [
+    `1. Hurry: "within the hour".`,
+    `2. Secret: "keep this between us".`,
+    `3. No checking: "don't call".`,
+    `Always call back on a number you already have. Stay sharp, detective.`
+
+];
 
 let current = 0;
 let score = 100;
+let step = 0;
 
 const text = document.getElementById("text");
 const next= document.getElementById("next");
@@ -22,13 +30,24 @@ choiceA.hidden = false;
 choiceB.hidden = false;
 }
 }
+function showLesson(){
+    text.textContent = lesson [step];
+    step = step +1;
+    if (step === lesson.length) {
+        next.hidden = true;
+
+    }
+    
+}
 
 next.addEventListener ("click", function()
 {
     if (current <scenes.length -1){
         current = current +1;
         show();
-    }
+        } else {
+            showLesson();
+        }
 });
 show();
 
@@ -38,10 +57,12 @@ choiceA.addEventListener ("click", function (){
     text.textContent = "GAME OVER. Ka-ching... for the scammer. The money is gone, and it's not coming back. -40 points.";
     choiceA.hidden = true;
     choiceB.hidden = true;
+    next.hidden = false;
 
 });
 choiceB.addEventListener("click",function(){
     text.textContent = "CASE SOLVED. B was right. Benny Bear never sent that email. Great detective work!" ;
     choiceA.hidden = true;
     choiceB.hidden = true;
+    next.hidden = false;
 });
