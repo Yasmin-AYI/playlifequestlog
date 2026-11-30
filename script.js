@@ -20,6 +20,7 @@ const next= document.getElementById("next");
 const choiceA = document.getElementById("choiceA");
 const choiceB = document.getElementById("choiceB");
 const scoreBoard = document.getElementById("score");
+const speaker = document.getElementById ("speaker")
 
 function show (){
 text.textContent= scenes [current];
@@ -31,6 +32,7 @@ choiceB.hidden = false;
 }
 }
 function showLesson(){
+    speaker.hidden =false;
     text.textContent = lesson [step];
     step = step +1;
     if (step === lesson.length) {
