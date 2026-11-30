@@ -20,8 +20,9 @@ const next= document.getElementById("next");
 const choiceA = document.getElementById("choiceA");
 const choiceB = document.getElementById("choiceB");
 const scoreBoard = document.getElementById("score");
-const speaker = document.getElementById ("speaker")
-const moreCases = document.getElementById ("moreCases")
+const speaker = document.getElementById ("speaker");
+const moreCases = document.getElementById ("moreCases");
+const playAgain = document.getElementById ("playAgain");
 
 function show (){
 text.textContent= scenes [current];
@@ -39,6 +40,7 @@ function showLesson(){
     if (step === lesson.length) {
         next.hidden = true;
         moreCases.hidden = false;
+        playAgain.hidden = false;
 
     }
     
@@ -70,3 +72,14 @@ choiceB.addEventListener("click",function(){
     choiceB.hidden = true;
     next.hidden = false;
 });
+playAgain.addEventListener ("click", function(){
+    current = 0;
+    score = 100;
+    step = 0;
+    scoreBoard.textContent = "SCORE" + score;
+    speaker.hidden = true;
+    moreCases.hidden = true;
+    playAgain.hidden = true;
+    next.hidden = false;
+    show();
+})
